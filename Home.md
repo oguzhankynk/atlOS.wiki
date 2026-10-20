@@ -35,7 +35,7 @@ Both are the VGA text screen in QEMU, taken with
 - Console on COM1 and the VGA text screen, a small freestanding libc
 - 706 in-kernel self test checks (with a test disk) and a crash test, run headless in CI
 
-**Latest release: [0.2.0](https://github.com/oguzhankynk/atlOS/releases/tag/v0.2.0)**
+**Latest release: [0.3.0](https://github.com/oguzhankynk/atlOS/releases/tag/v0.3.0)**
 ([changelog](https://github.com/oguzhankynk/atlOS/blob/development/CHANGELOG.md)).
 
 ## Pages
