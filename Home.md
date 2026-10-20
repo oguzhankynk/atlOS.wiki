@@ -1,0 +1,37 @@
+# atlOS
+
+atlOS is an experimental **x86_64 operating system written in C++17**, built
+for learning and research. GRUB2 boots it (multiboot2) into a higher half
+kernel that is small enough to read end to end.
+
+## What works today
+
+- 64-bit higher half kernel (loaded at 4 MB, mapped at `0xFFFFFFFF80000000`)
+- GDT, IDT and exception reports; 8259 PIC and PIT behind driver interfaces
+- Physical memory manager (2 MB blocks, 4 KB frames for page tables)
+- Virtual memory with 2 MB pages and a recursive page table mapping
+- Kernel heap (`kmalloc` / `kfree`, liballoc 1.1)
+- Cooperative round robin scheduler: threads, `yield`, `sleep`, `block` / `unblock`
+- Console on COM1 and the VGA text screen, a small freestanding libc
+- 139 in-kernel self test checks that run headless in QEMU
+
+What is not there yet is listed on the [[Roadmap]].
+
+**Latest release: [0.1.0](https://github.com/oguzhankynk/atlOS/releases/tag/v0.1.0)**
+([changelog](https://github.com/oguzhankynk/atlOS/blob/development/CHANGELOG.md)).
+
+## Pages
+
+| Page | About |
+|---|---|
+| [[Getting Started]] | toolchain, build, run, debug |
+| [[Architecture]] | boot flow, address space, interrupts, source layout |
+| [[Memory Management]] | PMM, VMM, heap |
+| [[Scheduler and Threads]] | the cooperative scheduler and its API |
+| [[Drivers and Console]] | interrupt controller, timer, serial port, VGA console |
+| [[Self Tests]] | running and writing the in-kernel tests |
+| [[Code Style and Design]] | WebKit style, clang-tidy, the object/DI design |
+| [[Roadmap]] | what is missing and what comes next |
+
+The wiki gives the overview. The detailed, versioned documentation lives in
+the repository under [`docs/`](https://github.com/oguzhankynk/atlOS/blob/development/docs) and is updated together with the code.
