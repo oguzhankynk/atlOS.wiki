@@ -8,10 +8,11 @@ APIC, PIT by the APIC timer) and tested with a fake:
 | `Drivers::InterruptController` | `Drivers::PIC` (8259) | PIT, keyboard, ISR dispatcher |
 | `Drivers::TickSource` | `Drivers::PIT` | `Threading::Scheduler` |
 | `Drivers::CharacterSink` | `Drivers::SerialPort`, `Drivers::VGATextConsole` | the console (printf) |
+| `Drivers::CharacterSource` | `Drivers::PS2Keyboard` | the keyboard demo |
 
 - **PIC**: the constructor remaps IRQs to vectors 0x20..0x2F and masks every
-  line; a driver attaches its handler and unmasks its own line. Only the
-  timer is enabled today.
+  line; a driver attaches its handler and unmasks its own line (timer and
+  keyboard today).
 - **PIT**: channel 0 as a periodic tick; periods that do not fit the 16-bit
   divisor are refused.
 - **SerialPort**: 16550 UART, 38400 8N1. A loopback test decides whether the
@@ -22,4 +23,8 @@ APIC, PIT by the APIC timer) and tested with a fake:
   and `kernelPanic` write. `kernelMain` starts on the screen and moves to
   COM1 when it passes its loopback test.
 
-The keyboard, ATA and FAT16 drivers are in the tree but not started yet.
+- **PS2Keyboard**: IRQ 1; a pure `ScancodeDecoder` turns scancode set 1 into
+  characters (Shift, Caps Lock, Ctrl, extended keys, US layout), a 64 byte
+  buffer counted by a semaphore lets `read()` sleep until a key arrives.
+
+The ATA and FAT16 drivers are in the tree but not started yet.

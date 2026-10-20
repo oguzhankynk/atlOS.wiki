@@ -7,13 +7,16 @@ kernel that is small enough to read end to end.
 ## What works today
 
 - 64-bit higher half kernel (loaded at 4 MB, mapped at `0xFFFFFFFF80000000`)
-- GDT, IDT and exception reports; 8259 PIC and PIT behind driver interfaces
+- GDT with a TSS (double fault stack), IDT, decoded exception reports with a
+  backtrace; 8259 PIC and PIT behind driver interfaces
 - Physical memory manager (2 MB blocks, 4 KB frames for page tables)
 - Virtual memory with 2 MB pages and a recursive page table mapping
 - Kernel heap (`kmalloc` / `kfree`, liballoc 1.1)
 - Cooperative round robin scheduler: threads, `yield`, `sleep`, `block` / `unblock`
+- Synchronization: atomics, wait queues, semaphores, mutexes, condition variables
+- PS/2 keyboard; the default kernel echoes what is typed
 - Console on COM1 and the VGA text screen, a small freestanding libc
-- 139 in-kernel self test checks that run headless in QEMU
+- 333 in-kernel self test checks and a crash test, run headless in CI
 
 **Latest release: [0.1.0](https://github.com/oguzhankynk/atlOS/releases/tag/v0.1.0)**
 ([changelog](https://github.com/oguzhankynk/atlOS/blob/development/CHANGELOG.md)).
