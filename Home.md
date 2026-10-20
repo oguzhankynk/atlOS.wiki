@@ -15,8 +15,6 @@ kernel that is small enough to read end to end.
 - Console on COM1 and the VGA text screen, a small freestanding libc
 - 139 in-kernel self test checks that run headless in QEMU
 
-What is not there yet is listed on the [[Roadmap]].
-
 **Latest release: [0.1.0](https://github.com/oguzhankynk/atlOS/releases/tag/v0.1.0)**
 ([changelog](https://github.com/oguzhankynk/atlOS/blob/development/CHANGELOG.md)).
 
@@ -31,7 +29,6 @@ What is not there yet is listed on the [[Roadmap]].
 | [[Drivers and Console]] | interrupt controller, timer, serial port, VGA console |
 | [[Self Tests]] | running and writing the in-kernel tests |
 | [[Code Style and Design]] | WebKit style, clang-tidy, the object/DI design |
-| [[Roadmap]] | what is missing and what comes next |
 
 The wiki gives the overview. The detailed, versioned documentation lives in
 the repository under [`docs/`](https://github.com/oguzhankynk/atlOS/blob/development/docs) and is updated together with the code.

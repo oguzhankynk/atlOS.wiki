@@ -22,5 +22,4 @@ APIC, PIT by the APIC timer) and tested with a fake:
   and `kernelPanic` write. `kernelMain` starts on the screen and moves to
   COM1 when it passes its loopback test.
 
-The keyboard, ATA and FAT16 drivers are in the tree but not started yet, see
-the [[Roadmap]].
+The keyboard, ATA and FAT16 drivers are in the tree but not started yet.
