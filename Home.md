@@ -4,6 +4,21 @@ atlOS is an experimental **x86_64 operating system written in C++17**, built
 for learning and research. GRUB2 boots it (multiboot2) into a higher half
 kernel that is small enough to read end to end.
 
+## Screens
+
+After boot the shell clears the screen and shows the version, the free memory
+and the mounted disks:
+
+![atlOS after boot](images/boot.png)
+
+A shell session: the user programs on the disk, one of them running in ring 3,
+the scheduler's tasks and the page table mappings:
+
+![The atlOS shell](images/shell.png)
+
+Both are the VGA text screen in QEMU, taken with
+`scripts/take-screenshots.py`; the same output goes to the serial port.
+
 ## What works today
 
 - 64-bit higher half kernel (loaded at 4 MB, mapped at `0xFFFFFFFF80000000`)
