@@ -9,6 +9,7 @@ APIC, PIT by the APIC timer) and tested with a fake:
 | `Drivers::TickSource` | `Drivers::PIT` | `Threading::Scheduler` |
 | `Drivers::CharacterSink` | `Drivers::SerialPort`, `Drivers::VGATextConsole` | the console (printf) |
 | `Drivers::CharacterSource` | `Drivers::PS2Keyboard` | the keyboard demo |
+| `Drivers::BlockDevice` | `ATAPioDevice`, `PartitionDevice`, `MemoryBlockDevice` | `Fs::Fat16` |
 
 - **PIC**: the constructor remaps IRQs to vectors 0x20..0x2F and masks every
   line; a driver attaches its handler and unmasks its own line (timer and
@@ -27,4 +28,6 @@ APIC, PIT by the APIC timer) and tested with a fake:
   characters (Shift, Caps Lock, Ctrl, extended keys, US layout), a 64 byte
   buffer counted by a semaphore lets `read()` sleep until a key arrives.
 
-The ATA and FAT16 drivers are in the tree but not started yet.
+- **ATAPioDevice**: IDE disk, IDENTIFY, 28-bit LBA PIO with polling and time
+  limits. MBR partitions become `PartitionDevice`s; their FAT16 volumes are
+  mounted by `Fs::Vfs` as `/disk0`, `/disk1`, ... (see `kernel/fs/README.md`).
