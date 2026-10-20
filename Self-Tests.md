@@ -1,6 +1,6 @@
 # Self Tests
 
-`kernel/tests/selftest.cpp` holds 577 checks. A kernel built with
+`kernel/tests/selftest.cpp` holds 651 checks. A kernel built with
 `ATLOS_SELFTEST=ON` runs them instead of the keyboard demo and halts with the
 result. The test presets set `ATLOS_DEBUG_EXIT_PORT`, so the result is also
 written to an I/O port where the test scripts put QEMU's `isa-debug-exit`
@@ -36,3 +36,7 @@ static void testSomething()
 ```
 
 More: [`docs/testing.md`](https://github.com/oguzhankynk/atlOS/blob/development/docs/testing.md)
+
+`scripts/build.sh shelltest` boots the normal kernel and types commands into
+its shell over the serial port (Enter, Backspace, the Up arrow, Ctrl+C as a
+terminal sends them), checking each answer.

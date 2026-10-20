@@ -8,7 +8,7 @@ APIC, PIT by the APIC timer) and tested with a fake:
 | `Drivers::InterruptController` | `Drivers::PIC` (8259) | PIT, keyboard, ISR dispatcher |
 | `Drivers::TickSource` | `Drivers::PIT` | `Threading::Scheduler` |
 | `Drivers::CharacterSink` | `Drivers::SerialPort`, `Drivers::VGATextConsole` | the console (printf) |
-| `Drivers::CharacterSource` | `Drivers::PS2Keyboard` | the keyboard demo |
+| `Drivers::CharacterSource` | `Drivers::CharacterQueue` (fed by the keyboard and COM1) | the kernel shell |
 | `Drivers::BlockDevice` | `ATAPioDevice`, `PartitionDevice`, `MemoryBlockDevice` | `Fs::Fat16` |
 
 - **PIC**: the constructor remaps IRQs to vectors 0x20..0x2F and masks every
