@@ -15,9 +15,10 @@ kernel that is small enough to read end to end.
 - Cooperative round robin scheduler: threads, `yield`, `sleep`, `block` / `unblock`
 - Synchronization: atomics, wait queues, semaphores, mutexes, condition variables
 - PS/2 keyboard and serial input; a kernel shell with file, memory (`md`, `mw`, `vmmap`) and task commands
+- User programs in ring 3 from the disk (ELF64, `int 0x80`), see [[User Programs|User-Programs]]
 - ATA disks (PIO), MBR partitions, FAT16 (read and write) and a VFS (`/disk0/...`)
 - Console on COM1 and the VGA text screen, a small freestanding libc
-- 651 in-kernel self test checks (with a test disk) and a crash test, run headless in CI
+- 706 in-kernel self test checks (with a test disk) and a crash test, run headless in CI
 
 **Latest release: [0.2.0](https://github.com/oguzhankynk/atlOS/releases/tag/v0.2.0)**
 ([changelog](https://github.com/oguzhankynk/atlOS/blob/development/CHANGELOG.md)).
