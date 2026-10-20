@@ -19,7 +19,7 @@ kernel that is small enough to read end to end.
 - Console on COM1 and the VGA text screen, a small freestanding libc
 - 651 in-kernel self test checks (with a test disk) and a crash test, run headless in CI
 
-**Latest release: [0.1.0](https://github.com/oguzhankynk/atlOS/releases/tag/v0.1.0)**
+**Latest release: [0.2.0](https://github.com/oguzhankynk/atlOS/releases/tag/v0.2.0)**
 ([changelog](https://github.com/oguzhankynk/atlOS/blob/development/CHANGELOG.md)).
 
 ## Pages
