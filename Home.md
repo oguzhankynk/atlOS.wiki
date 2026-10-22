@@ -23,19 +23,24 @@ Both are the VGA text screen in QEMU, taken with
 
 - 64-bit higher half kernel (loaded at 4 MB, mapped at `0xFFFFFFFF80000000`)
 - GDT with a TSS (double fault stack), IDT, decoded exception reports with a
-  backtrace; 8259 PIC and PIT behind driver interfaces
+  backtrace
+- ACPI tables (RSDP, XSDT/RSDT, MADT); interrupts through the local APIC and
+  the I/O APIC, a 1 ms tick from the APIC timer; the 8259 PIC and the PIT
+  without ACPI, behind the same driver interfaces
 - Physical memory manager (2 MB blocks, 4 KB frames for page tables)
-- Virtual memory with 2 MB pages and a recursive page table mapping
+- Virtual memory with 2 MB pages, a physmap of all physical memory, an address space per user program
 - Kernel heap (`kmalloc` / `kfree`, liballoc 1.1)
 - Cooperative round robin scheduler: threads, `yield`, `sleep`, `block` / `unblock`
 - Synchronization: atomics, wait queues, semaphores, mutexes, condition variables
-- PS/2 keyboard and serial input; a kernel shell with file, memory (`md`, `mw`, `vmmap`, `pt`), task, CPU (`cr`, `rdmsr`, `gdt`, `idt`) and device (`in`, `out`, `irq`, `int`, `disk read`) commands
-- User programs in ring 3 from the disk (ELF64, `int 0x80`), see [[User Programs|User-Programs]]
+- PS/2 keyboard and serial input; a kernel shell with file, memory (`md`, `mw`, `vmmap`, `pt`), task, CPU (`cr`, `rdmsr`, `gdt`, `idt`) and device (`in`, `out`, `irq`, `int`, `disk read`, `lspci`, `acpi`, `apic`, `smbios`) commands
+- User programs in ring 3 from the disk (ELF64, `int 0x80` system calls for the keyboard, the screen, files and time, `argc`/`argv`), see [[User Programs|User-Programs]]
+- PCI and PCIe: every bus scanned, BARs and capabilities
+- SMBIOS 2.x: the BIOS, system, board, processor and memory modules
 - ATA disks (PIO), MBR partitions, FAT16 (read and write) and a VFS (`/disk0/...`)
 - Console on COM1 and the VGA text screen, a small freestanding libc
-- 706 in-kernel self test checks (with a test disk) and a crash test, run headless in CI
+- 882 in-kernel self test checks (with a test disk), a crash test and a shell test over the serial port, run headless in CI
 
-**Latest release: [0.4.0](https://github.com/oguzhankynk/atlOS/releases/tag/v0.4.0)**
+**Latest release: [0.5.0](https://github.com/oguzhankynk/atlOS/releases/tag/v0.5.0)**
 ([changelog](https://github.com/oguzhankynk/atlOS/blob/development/CHANGELOG.md)).
 
 ## Pages
