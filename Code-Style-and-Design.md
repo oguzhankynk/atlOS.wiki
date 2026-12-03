@@ -16,6 +16,12 @@ tools:
 | class members / statics | `m_name` / `s_name` |
 | macros | `UPPER_CASE` |
 
+Kernel code is in namespace `Kernel::`, the user program library in
+`User::`, the code both share in `Common::` (the heap) and `Abi::` (the
+system call numbers and errors). Where the kernel and the user library
+offer the same thing, they use the same names and signatures:
+`Threading::Thread t(entry, arg); t.wait();` on either side.
+
 The kernel and libc are built without SIMD (`-mno-sse`, ...); the build fails
 if an SSE instruction ends up in the image.
 
@@ -26,7 +32,8 @@ if an SSE instruction ends up in the image.
   signatures: `AddressSpace kernelSpace(pmm);`
 - **Hardware behind interfaces** (see [[Drivers and Console]]).
 - **`kernelMain` is the composition root** and constructs everything in order.
-- **Globals only at C/assembly boundaries** (ISR dispatch, liballoc hooks,
-  printf), each one explicitly bound by `kernelMain`.
+- **Globals only at C/assembly boundaries** (ISR dispatch, the heap behind
+  `kmalloc` and `new`, the user program runtime behind `int 0x80`, printf),
+  each one explicitly bound by `kernelMain`.
 
 More: [`docs/style.md`](https://github.com/oguzhankynk/atlOS/blob/development/docs/style.md)

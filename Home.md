@@ -29,18 +29,19 @@ Both are the VGA text screen in QEMU, taken with
   without ACPI, behind the same driver interfaces
 - Physical memory manager (2 MB blocks, 4 KB frames for page tables)
 - Virtual memory with 2 MB pages, a physmap of all physical memory, an address space per user program
-- Kernel heap (`kmalloc` / `kfree`, liballoc 1.1)
-- Cooperative round robin scheduler: threads, `yield`, `sleep`, `block` / `unblock`
+- A heap of its own (free list, first fit), shared by the kernel (`kmalloc`, `new`) and user programs (`malloc`, `new`)
+- Cooperative round robin scheduler over one list of every thread (no limit but memory): `yield`, `sleep`, `block` / `unblock`, exit codes and `wait`, an idle thread, CPU time per thread
+- Processes and threads: a process owns the address space, the files and the heap, its threads run; thread ids with the pid in the upper half, user stacks with guard pages; the end of the main thread or a fault ends every thread
 - Synchronization: atomics, wait queues, semaphores, mutexes, condition variables
 - PS/2 keyboard and serial input; a kernel shell with file, memory (`md`, `mw`, `vmmap`, `pt`), task, CPU (`cr`, `rdmsr`, `gdt`, `idt`) and device (`in`, `out`, `irq`, `int`, `disk read`, `lspci`, `acpi`, `apic`, `smbios`) commands
-- User programs in ring 3 from the disk (ELF64, `int 0x80` system calls for the keyboard, the screen, files and time, `argc`/`argv`), see [[User Programs|User-Programs]]
+- User programs in C++17, in ring 3 from the disk (ELF64, `int 0x80` system calls for the keyboard, the screen, files, time and threads, `argc`/`argv`), see [[User Programs|User-Programs]]
 - PCI and PCIe: every bus scanned, BARs and capabilities
 - SMBIOS 2.x: the BIOS, system, board, processor and memory modules
 - ATA disks (PIO), MBR partitions, FAT16 (read and write) and a VFS (`/disk0/...`)
 - Console on COM1 and the VGA text screen, a small freestanding libc
-- 882 in-kernel self test checks (with a test disk), a crash test and a shell test over the serial port, run headless in CI
+- 960 in-kernel self test checks (with a test disk), a crash test and a shell test over the serial port, run headless in CI
 
-**Latest release: [0.5.0](https://github.com/oguzhankynk/atlOS/releases/tag/v0.5.0)**
+**Latest release: [0.7.0](https://github.com/oguzhankynk/atlOS/releases/tag/v0.7.0)**
 ([changelog](https://github.com/oguzhankynk/atlOS/blob/development/CHANGELOG.md)).
 
 ## Pages
@@ -51,6 +52,7 @@ Both are the VGA text screen in QEMU, taken with
 | [[Architecture]] | boot flow, address space, interrupts, source layout |
 | [[Memory Management]] | PMM, VMM, heap |
 | [[Scheduler and Threads]] | the cooperative scheduler and its API |
+| [[User Programs]] | processes, threads and programs in ring 3 |
 | [[Drivers and Console]] | interrupt controller, timer, serial port, VGA console |
 | [[Self Tests]] | running and writing the in-kernel tests |
 | [[Code Style and Design]] | WebKit style, clang-tidy, the object/DI design |
